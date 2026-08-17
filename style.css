@@ -1,0 +1,119 @@
+
+:root{
+  --bg:#090d18;--panel:#11182a;--text:#f4f7ff;--muted:#94a2bf;--line:#283655;
+  --good:#35d0b2;--warn:#ffb84d;--danger:#ff5f76;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;min-height:100%;
+  background:radial-gradient(circle at top,#18213d 0,#090d18 48%,#05070d 100%);
+  color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+body{
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior:none;
+}
+button{font:inherit;touch-action:manipulation}
+.app{max-width:760px;margin:auto;padding:10px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:950;letter-spacing:.12em;font-size:24px}
+.sub{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.stats{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:11px;padding:7px 9px;font-weight:850}
+.pill span{color:var(--muted);font-weight:650;margin-right:4px}
+.card{margin-top:10px;border:1px solid var(--line);background:#0c1220;border-radius:20px;overflow:hidden}
+.game{padding:12px}
+.board-wrap{position:relative}
+.board{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:4px;aspect-ratio:8/10;
+  padding:8px;background:#070b14;border-radius:18px;transition:box-shadow .25s ease,background .25s ease;
+}
+.board.pressure-high{box-shadow:0 0 0 2px rgba(255,184,77,.35) inset,0 0 28px rgba(255,184,77,.16)}
+.board.pressure-critical{box-shadow:0 0 0 2px rgba(255,95,118,.55) inset,0 0 38px rgba(255,95,118,.24);background:#120a11}
+.cell{
+  background:#151f34;border-radius:9px;display:grid;place-items:center;position:relative;
+  touch-action:manipulation;overflow:visible;transition:transform .12s ease,background .15s ease;
+}
+.cell:active{transform:scale(.95)}
+.orb{
+  width:62%;aspect-ratio:1;border-radius:50%;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 5px 12px rgba(0,0,0,.18);
+  transition:transform .18s ease,opacity .18s ease;
+}
+.ripple-ring{
+  position:absolute;border:3px solid rgba(255,255,255,.55);border-radius:50%;
+  pointer-events:none;transform:translate(-50%,-50%);animation:rippleRing .38s ease-out forwards;z-index:4;
+}
+@keyframes rippleRing{
+  from{width:12px;height:12px;opacity:.9}
+  to{width:260px;height:260px;opacity:0}
+}
+.merge-ghost{
+  position:absolute;border-radius:50%;pointer-events:none;z-index:6;
+  transition:left .22s cubic-bezier(.2,.8,.2,1),top .22s cubic-bezier(.2,.8,.2,1),transform .22s ease,opacity .22s ease;
+}
+.burst-core{
+  position:absolute;border-radius:50%;pointer-events:none;z-index:7;
+  animation:burstCore .28s ease-out forwards;
+}
+@keyframes burstCore{
+  0%{transform:translate(-50%,-50%) scale(.45);opacity:1}
+  55%{transform:translate(-50%,-50%) scale(1.55);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}
+}
+.particle{
+  position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:8;
+  animation:particleFly .42s ease-out forwards;
+}
+@keyframes particleFly{
+  from{transform:translate(0,0) scale(1);opacity:1}
+  to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}
+}
+.controls{display:flex;justify-content:center;gap:10px;padding:12px}
+.btn{border:1px solid var(--line);background:#223354;color:white;border-radius:12px;padding:10px 14px;font-weight:900}
+.message{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 2px;min-height:18px}
+.pressure-wrap{padding:0 12px 12px}
+.pressure-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:5px}
+.pressure-bar{height:8px;background:#152036;border-radius:999px;overflow:hidden}
+.pressure-fill{height:100%;width:0;background:linear-gradient(90deg,#35d0b2,#ffb84d,#ff5f76);transition:width .2s ease}
+.over{
+  position:fixed;inset:0;background:rgba(3,5,10,.82);display:grid;place-items:center;z-index:20;
+}
+.over.hidden{display:none}
+.panel{background:#11182a;border:1px solid var(--line);padding:20px;border-radius:18px;text-align:center;width:min(86%,340px)}
+.panel h2{margin:0 0 8px}
+.panel p{color:var(--muted)}
+.combo-pop{font-weight:950;color:#ffd166;animation:comboPop .35s ease}
+@keyframes comboPop{0%{transform:scale(.8);opacity:.2}50%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+
+
+/* V3: secondary ripple created by a 4+ dot burst.
+   Diameter is supplied by JS and scales with group size. */
+.group-ripple-ring{
+  position:absolute;
+  width:12px;height:12px;
+  border:4px solid var(--group-color,#fff);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9;
+  box-shadow:0 0 18px var(--group-color,#fff);
+  animation:groupRipple .48s cubic-bezier(.12,.72,.28,1) forwards;
+}
+
+@keyframes groupRipple{
+  0%{
+    width:12px;height:12px;
+    opacity:1;
+    filter:brightness(1.8);
+  }
+  65%{
+    opacity:.72;
+  }
+  100%{
+    width:var(--group-diameter,180px);
+    height:var(--group-diameter,180px);
+    opacity:0;
+    filter:brightness(1);
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ripple">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Ripple</title>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="brand">RIPPLE</div>
+      <div class="sub">CHAIN REACTION PUZZLE • V3 • OFFLINE</div>
+    </div>
+    <div class="stats">
+      <div class="pill"><span>SCORE</span><b id="score">0</b></div>
+      <div class="pill"><span>BEST</span><b id="best">0</b></div>
+      <div class="pill"><span>TURN</span><b id="turn">0</b></div>
+      <div class="pill"><span>OFFLINE</span><b id="offlineState">Preparing…</b></div>
+    </div>
+  </header>
+
+  <section class="card game">
+    <div class="board-wrap" id="boardWrap">
+      <div id="board" class="board"></div>
+    </div>
+
+    <div class="pressure-wrap">
+      <div class="pressure-label"><span>PRESSURE</span><b id="pressureText">LOW</b></div>
+      <div class="pressure-bar"><div id="pressureFill" class="pressure-fill"></div></div>
+    </div>
+
+    <div class="controls">
+      <button id="restart" class="btn">Restart</button>
+    </div>
+
+    <div id="message" class="message">Tap a cell. Ripples affect up to 3 blocks away.</div>
+  </section>
+</div>
+
+<div id="over" class="over hidden">
+  <div class="panel">
+    <h2>Pressure Maxed</h2>
+    <p id="final"></p>
+    <button id="again" class="btn">Play again</button>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
